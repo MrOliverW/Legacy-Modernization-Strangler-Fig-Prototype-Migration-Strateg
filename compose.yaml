@@ -1,0 +1,24 @@
+services:
+  legacy:
+    container_name: legacy_service
+    build:
+      context: ./legacy
+    expose:
+      - "3000"
+
+  modern:
+    container_name: modern_service
+    build:
+      context: ./modern
+    expose:
+      - "3000"
+
+  gateway:
+    container_name: api_gateway
+    build:
+      context: ./gateway
+    depends_on:
+      - legacy
+      - modern
+    ports:
+      - "${GATEWAY_PORT:-8080}:80"
